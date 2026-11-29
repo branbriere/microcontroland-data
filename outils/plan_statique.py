@@ -77,7 +77,7 @@ T = {
     },
 }
 MANIFESTES = ["donnees/ere-001/manifeste.json", "donnees/ere-001/reconstitue/manifeste.json"]
-DOCS = ["README.md", "documentation/*.md", "etudes/*.md", "protocoles/*.md"]
+DOCS = ["README.md", "documentation/*.md", "etudes/*.md", "protocoles/*.md", "oeil/*.md", "oeil/protocole/*.md"]
 AUTRES = ["llms.txt", "robots.txt", "CITATION.cff", "LICENSE-DATA", "LICENSE-CODE", "etudes/catalogue.json", "site/criteres.json"]
 e = html.escape
 
