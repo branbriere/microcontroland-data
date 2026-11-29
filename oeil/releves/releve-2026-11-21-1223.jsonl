@@ -1,0 +1,22 @@
+{"enregistreur":"enregistre.ps1 (Ã©quivalent de releve.py 0.1)","debut":"2026-11-21T12:23:27.490039+01:00","t":"entete","commandes":["p","n","b","r"]}
+{"t":"i","oeil":"0.1.1","capteur":13920,"format":"gris 160x120","poseBits":300,"led":"GPIO2 + 1 kOhm","blanchiment":"SHA-256, 8192 bits bruts -> 256"}
+{"t":"p","ms":12666,"pose":20,"moyenne":2.680,"variance":0.1325,"satures":0}
+{"t":"p","ms":13026,"pose":40,"moyenne":2.671,"variance":0.1338,"satures":0}
+{"t":"p","ms":13386,"pose":80,"moyenne":2.651,"variance":0.1326,"satures":0}
+{"t":"p","ms":13747,"pose":120,"moyenne":2.636,"variance":0.1339,"satures":0}
+{"t":"p","ms":14107,"pose":200,"moyenne":2.620,"variance":0.1322,"satures":0}
+{"t":"p","ms":14467,"pose":300,"moyenne":2.594,"variance":0.1323,"satures":0}
+{"t":"p","ms":14827,"pose":450,"moyenne":2.559,"variance":0.1272,"satures":0}
+{"t":"p","ms":15187,"pose":650,"moyenne":2.515,"variance":0.1282,"satures":0}
+{"t":"p","ms":15547,"pose":900,"moyenne":2.507,"variance":0.1239,"satures":0}
+{"t":"p","ms":15908,"pose":1200,"moyenne":2.476,"variance":0.1198,"satures":0}
+{"t":"n","ms":26398,"pose":20,"moyenne":2.602,"variance":0.1330,"satures":0}
+{"t":"n","ms":26758,"pose":40,"moyenne":2.590,"variance":0.1354,"satures":0}
+{"t":"n","ms":27118,"pose":80,"moyenne":2.574,"variance":0.1315,"satures":0}
+{"t":"n","ms":27478,"pose":120,"moyenne":2.569,"variance":0.1264,"satures":0}
+{"t":"n","ms":27838,"pose":200,"moyenne":2.535,"variance":0.1247,"satures":0}
+{"t":"n","ms":28198,"pose":300,"moyenne":2.521,"variance":0.1223,"satures":0}
+{"t":"n","ms":28559,"pose":450,"moyenne":2.464,"variance":0.1194,"satures":0}
+{"t":"n","ms":28919,"pose":650,"moyenne":2.412,"variance":0.1032,"satures":0}
+{"t":"n","ms":29279,"pose":900,"moyenne":2.382,"variance":0.1015,"satures":0}
+{"t":"n","ms":29639,"pose":1200,"moyenne":2.381,"variance":0.1009,"satures":0}

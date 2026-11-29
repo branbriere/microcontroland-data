@@ -1,0 +1,124 @@
+# -*- coding: utf-8 -*-
+# Boîtier de l'Œil à détection quantique — v0.1 (16/11/2026), macro FreeCAD (gratuit)
+# Même géométrie que boitier_oeil.scad. Carte : Seeed XIAO ESP32-S3 Sense, LED 5 mm,
+# diffuseur = disque acrylique 30 x 2 mm (film blanc laissé des deux côtés).
+#
+# Utilisation : FreeCAD > Macro > Macros... > choisir ce fichier > Exécuter.
+# La macro crée un document avec 3 pièces (Socle, Chapeau, Fond), déjà posées pour l'impression,
+# et écrit 3 fichiers STL à côté de la macro.
+# Imprimer en NOIR (PLA ou PETG), 3 périmètres au moins.
+#
+# !!! COTES À MESURER AU PIED À COULISSE AVANT D'IMPRIMER (valeurs par défaut = estimations) !!!
+#   CARTE_L, CARTE_W, PILE_H, OBJ_X, OBJ_Y, OBJ_D, USB_Z0, USB_H
+
+import os
+import FreeCAD as App
+import Part
+import MeshPart
+from FreeCAD import Vector as V
+
+# ---------- Paramètres ----------
+JEU   = 0.3    # jeu d'emboîtement (0.4 si ça force)
+PAROI = 2.4    # parois >= 2 mm pour être opaques
+
+CARTE_L = 21.0  # longueur, côté USB-C à X négatif           À MESURER
+CARTE_W = 17.8  # largeur                                     À MESURER
+PILE_H  = 15.0  # hauteur de la pile XIAO + caméra            À MESURER
+OBJ_X   = 0.0   # décalage du centre de l'objectif (X)        À MESURER
+OBJ_Y   = 0.0   # décalage du centre de l'objectif (Y)        À MESURER
+OBJ_D   = 9.0   # trou au-dessus de l'objectif (fût + 1 mm)
+USB_W   = 10.0  # largeur du passage USB-C
+USB_Z0  = 0.5   # bas du passage USB-C depuis le DESSOUS de la carte   À MESURER
+USB_H   = 5.0   # hauteur du passage USB-C                    À MESURER
+FIL_D   = 3.0   # sortie des fils LED (à boucher à la colle chaude)
+
+DIFF_D  = 30.0  # diamètre du diffuseur
+DIFF_E  = 2.0   # épaisseur du diffuseur, film compris (mesurer)
+TUBE_DI = 26.0  # intérieur des tubes (< DIFF_D : le diffuseur repose sur le bord)
+H_BAS   = 10.0  # objectif -> diffuseur
+H_HAUT  = 15.0  # diffuseur -> LED
+LED_D   = 5.1   # trou de LED 5 mm (collerette 5.8 retenue dessus)
+TOIT    = 2.0
+JUPE    = 4.0   # jupe du chapeau sur le tube bas (chicane anti-lumière)
+FOND_E  = 2.0
+LEVRE   = 3.0
+
+# ---------- Dérivés ----------
+CAV_L = CARTE_L + 2 * JEU + 1.0
+CAV_W = CARTE_W + 2 * JEU + 1.0
+CAV_H = LEVRE + PILE_H + 0.5   # la carte repose sur la lèvre du fond (à LEVRE du bas)
+LOG_D = DIFF_D + 2 * JEU
+TUBE_DE = LOG_D + 2 * PAROI
+SOCLE_L = max(CAV_L + 2 * PAROI, TUBE_DE + 2 * PAROI + 2 * JEU)
+SOCLE_W = max(CAV_W + 2 * PAROI, TUBE_DE + 2 * PAROI + 2 * JEU)
+SOCLE_H = CAV_H + TOIT
+E = 0.01
+
+def boite(l, w, h, x, y, z):
+    return Part.makeBox(l, w, h, V(x, y, z))
+
+def cyl(d, h, x, y, z, axe=V(0, 0, 1)):
+    return Part.makeCylinder(d / 2.0, h, V(x, y, z), axe)
+
+def socle():
+    s = boite(SOCLE_L, SOCLE_W, SOCLE_H, -SOCLE_L / 2, -SOCLE_W / 2, 0)
+    s = s.fuse(cyl(TUBE_DE, H_BAS + DIFF_E, OBJ_X, OBJ_Y, SOCLE_H))
+    trous = [
+        boite(CAV_L, CAV_W, CAV_H + E, -CAV_L / 2, -CAV_W / 2, -E),             # cavité carte
+        cyl(OBJ_D, TOIT + 0.2, OBJ_X, OBJ_Y, CAV_H - 0.1),                       # objectif
+        cyl(TUBE_DI, H_BAS + DIFF_E + 2 * E, OBJ_X, OBJ_Y, SOCLE_H - E),         # chambre basse
+        cyl(LOG_D, DIFF_E + E, OBJ_X, OBJ_Y, SOCLE_H + H_BAS),                   # logement diffuseur
+        boite((SOCLE_L - CAV_L) / 2 + 0.2, USB_W, USB_H,
+              -SOCLE_L / 2 - 0.1, -USB_W / 2, LEVRE + USB_Z0),                           # USB-C
+        cyl(FIL_D, (SOCLE_W - CAV_W) / 2 + 0.2, 0, CAV_W / 2 - 0.1,
+            CAV_H - FIL_D / 2 - 1, V(0, 1, 0)),                                  # fils LED
+    ]
+    for t in trous:
+        s = s.cut(t)
+    return s
+
+def chapeau():
+    # z = 0 au niveau du dessus du diffuseur
+    c = cyl(TUBE_DE, H_HAUT + TOIT, 0, 0, 0)
+    c = c.fuse(cyl(TUBE_DE + 2 * JEU + 2 * PAROI, JUPE, 0, 0, -JUPE))
+    c = c.cut(cyl(TUBE_DI, H_HAUT + E, 0, 0, -E))
+    c = c.cut(cyl(TUBE_DE + 2 * JEU, JUPE + 2 * E, 0, 0, -JUPE - E))
+    c = c.cut(cyl(LED_D, TOIT + 0.2, 0, 0, H_HAUT - 0.1))
+    return c
+
+def fond():
+    f = boite(SOCLE_L, SOCLE_W, FOND_E, -SOCLE_L / 2, -SOCLE_W / 2, 0)
+    li, wi = CAV_L - 2 * JEU, CAV_W - 2 * JEU
+    levre = boite(li, wi, LEVRE, -li / 2, -wi / 2, FOND_E)
+    levre = levre.cut(boite(li - 3.2, wi - 3.2, LEVRE + 0.1, -li / 2 + 1.6, -wi / 2 + 1.6, FOND_E))
+    return f.fuse(levre)
+
+# ---------- Construction ----------
+doc = App.newDocument("Boitier_Oeil")
+pieces = {
+    "Socle": socle(),
+    "Chapeau": chapeau(),
+    "Fond": fond(),
+}
+# Chapeau retourné, toit sur le plateau, et pièces écartées pour l'impression
+ch = pieces["Chapeau"]
+ch.rotate(V(0, 0, 0), V(1, 0, 0), 180)
+ch.translate(V(SOCLE_L + 10, 0, H_HAUT + TOIT))
+pieces["Fond"].translate(V(-(SOCLE_L + 10), 0, 0))
+
+dossier = os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() else App.getUserAppDataDir()
+for nom, forme in pieces.items():
+    forme = forme.removeSplitter()
+    obj = doc.addObject("Part::Feature", nom)
+    obj.Shape = forme
+    App.Console.PrintMessage("%s : volume %.1f cm3, valide=%s\n" % (nom, forme.Volume / 1000.0, forme.isValid()))
+    m = MeshPart.meshFromShape(Shape=forme, LinearDeflection=0.05, AngularDeflection=0.2, Relative=False)
+    m.write(os.path.join(dossier, "oeil_%s.stl" % nom.lower()))
+doc.recompute()
+try:
+    import FreeCADGui as Gui
+    Gui.SendMsgToActiveView("ViewFit")
+    Gui.activeDocument().activeView().viewIsometric()
+except Exception:
+    pass
+App.Console.PrintMessage("STL écrits dans : %s\n" % dossier)
