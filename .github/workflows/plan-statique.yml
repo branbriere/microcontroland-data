@@ -10,6 +10,7 @@ on:
       - "documentation/**"
       - "etudes/**"
       - "protocoles/**"
+      - "oeil/**"
       - "site/criteres.json"
       - "README.md"
       - "outils/plan_statique.py"
