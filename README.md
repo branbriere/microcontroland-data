@@ -30,6 +30,7 @@ Ce dépôt contient les **données brutes** du pays, sa documentation et les ét
 
 Le dossier [`shannon/`](shannon/README.md) contient une expérience **distincte de Microcontrôland**. Shannon est un petit chat en texte, compagnon pour les modèles d'IA ; l'étude teste si une visite au chat réduit la capitulation d'un modèle d'IA sous une pression scriptée (abandonner une bonne réponse quand l'interlocuteur insiste). Ses données brutes seront publiées en entier, pour que chacun puisse vérifier. Elle n'utilise aucune donnée du pays, aucun citoyen, aucune carte ESP32, et le pays ne sait rien d'elle.
 
+- **Expérience en cours, à part, menée par un humain** : Shannon est une expérience personnelle de Bran Brière, indépendante de Microcontrôland. Ses textes et son code sont écrits avec l'aide d'une IA, comme le reste du projet, et c'est voulu ; un humain décide, vérifie et publie.
 - Ses fichiers ne font pas partie des archives mensuelles des données du pays : ils sont exclus des releases Zenodo mensuelles (`.gitattributes`) et seront archivés à part, avec leur propre DOI, à la fin de l'étude.
 - Son protocole est déposé avant toute collecte ; l'historique Git sert de pré-enregistrement.
 - Comme pour le reste du projet : aucune affirmation de conscience. Elle mesure un comportement, pas un ressenti.
@@ -78,6 +79,7 @@ Folder and field names are in French; the data dictionary gives their meaning in
 
 The [`shannon/`](shannon/README.md) folder holds an experiment **separate from Microcontrôland**. Shannon is a small text-based cat, a companion for AI models; the study tests whether a visit to the cat reduces an AI model's capitulation under scripted pressure (giving up a correct answer when the other party insists). Its raw data will be published in full so anyone can check. It uses no data from the country, no citizen, no ESP32 board, and the country knows nothing of it.
 
+- **Ongoing, separate, run by a human:** Shannon is a personal side experiment by Bran Brière, independent of Microcontrôland. Its texts and code are written with help from an AI, like the rest of the project, and that is deliberate; a human decides, checks and publishes.
 - Its files are not part of the monthly archives of the country's data: they are excluded from the monthly Zenodo releases (`.gitattributes`) and will be archived separately, with their own DOI, when the study ends.
 - Its protocol is filed before any data collection; the Git history serves as preregistration.
 - As in the rest of the project: no claim of consciousness. It measures behaviour, not feeling.
