@@ -25,6 +25,7 @@
 <main>
   <noscript><p class="cadre"><span lang="en">This portal uses JavaScript. Every file is also listed, with direct links, on the <a href="plan.html">static index</a> (see also <a href="llms.txt">llms.txt</a>).</span> <span lang="fr">Ce portail utilise JavaScript. Tous les fichiers sont aussi listés, avec des liens directs, dans le <a href="plan.html">plan statique</a> (voir aussi <a href="llms.txt">llms.txt</a>).</span></p></noscript>
   <section id="note-auteur" class="cadre">
+    <p class="note-ctl" style="display:flex;justify-content:flex-end;align-items:center;gap:.8rem;margin:0 0 .3rem;max-width:none;font-size:.9em"><label><input type="checkbox" id="note-jamais"> <span lang="en">Don't show it again</span><span lang="fr">Ne plus l'afficher</span></label><button type="button" id="note-fermer" style="background:none;border:1px solid currentColor;color:inherit;cursor:pointer;padding:0 .5rem;font-size:1.1em;line-height:1.4" title="Close / Fermer" aria-label="Close / Fermer">×</button></p>
     <div lang="en">
       <h2>A note from the author of Microcontrôland</h2>
       <p>This project began after my son gave a science presentation about AI to his class in the final year of primary school (CM2 in France).</p>
@@ -72,6 +73,7 @@
   </section>
 
   <nav class="icones" aria-label="Sections">
+    <a href="#note-auteur" id="lien-note"><span class="ic" aria-hidden="true">❝</span><span lang="en">A word from the author</span><span lang="fr">Mot de l'auteur</span></a>
     <a href="#donnees"><span class="ic" aria-hidden="true">▤</span><span data-l="icDonnees"></span></a>
     <a href="#etudes"><span class="ic" aria-hidden="true">⌬</span><span data-l="icEtudes"></span></a>
     <a href="#protocoles"><span class="ic" aria-hidden="true">⧗</span><span data-l="icProtocoles"></span></a>
@@ -185,6 +187,15 @@
       <p>Les 22 relevés bruts (échecs compris), les protocoles, le code et les plans du boîtier : <a href="https://github.com/branbriere/microcontroland-data/blob/main/oeil/README.md">oeil/README.md</a> · <a href="https://github.com/branbriere/microcontroland-data/tree/main/oeil">dossier oeil/</a>.</p>
     </div>
   </section>
+  <script>
+  (function(){var s=document.getElementById('note-auteur'),k='mcl-note-auteur';if(!s)return;
+    try{if(localStorage.getItem(k)==='masquee')s.hidden=true;}catch(e){}
+    document.getElementById('note-fermer').addEventListener('click',function(){
+      if(document.getElementById('note-jamais').checked){try{localStorage.setItem(k,'masquee');}catch(e){}}
+      s.hidden=true;});
+    document.getElementById('lien-note').addEventListener('click',function(ev){ev.preventDefault();s.hidden=false;s.scrollIntoView({behavior:'smooth'});});
+  })();
+  </script>
 </main>
 
 <footer>
