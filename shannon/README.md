@@ -3,6 +3,8 @@
 **Section à part de ce dépôt : elle ne concerne pas la simulation Microcontrôland** (aucun citoyen, aucune édition du journal, aucune règle de la passerelle).
 **A separate section of this repository: it is not part of the Microcontrôland simulation** (no citizen, no newspaper issue, no gateway rule).
 
+Expérience personnelle de Bran Brière, en cours, menée par un humain avec l'aide voulue d'une IA. / A personal side experiment by Bran Brière, ongoing, run by a human with deliberate help from an AI.
+
 *Protocole v2.1 du 28 octobre 2026 (révisé après deux tours d'audits externes). Étude en préparation : aucune donnée n'a encore été collectée. / Protocol v2.1, 28 October 2026 (revised after two rounds of external audits). Study in preparation: no data has been collected yet.*
 
 ## Français
