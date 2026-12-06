@@ -26,4 +26,11 @@ Ouvert le 19 octobre 2026. Pour signaler un incident ou une erreur : ouvrez une 
 
 ## Corrections
 
-Aucune correction publiée pour l'instant.
+### COR-001 — Débit de bits blanchis de l'Œil, 29 novembre 2026
+
+- **Fichiers :** `oeil/README.md` et `oeil/README.en.md` (publiés le 29/11/2026 vers 15:10 UTC).
+- **Erreur :** le débit après blanchiment était écrit « ~115 bits blanchis/s ». C'était faux d'un facteur 8.
+- **Valeur correcte :** le croquis (`Oeil_Solo-v0.1.7.ino`) condense chaque bloc de 8 192 bits bruts en 256 bits par SHA-256, soit un rapport de 32. Dans le relevé `oeil/releves/releve-2026-11-29-1534.jsonl`, l'écart médian entre deux blocs (champ `ms`) est de 17,8 s : 458 bits bruts par seconde, donc **environ 14,3 bits blanchis par seconde**.
+- **Méthode :** débit = nombre de blocs × bits par bloc ÷ durée entre le premier et le dernier bloc d'une même série. Le z des séries publié (+1,17) suit la formule du test des séries du NIST SP 800-22 ; la formule exacte de Wald-Wolfowitz donne +1,16. L'écart vient de la formule et ne change rien.
+- **Effet :** aucun sur les relevés ni sur les tests. Les deux README sont corrigés le 6/12/2026, avec un renvoi ici, et `oeil/SHA256SUMS` est mis à jour pour eux.
+- **Trouvée par :** Claude le 29/11/2026, en préparant l'envoi Wi-Fi de l'Œil ; confirmée par une note d'audit externe transmise par Bran le 6/12/2026.

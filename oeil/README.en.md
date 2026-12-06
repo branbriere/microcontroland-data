@@ -12,7 +12,7 @@ Prototype of a physical random-number source: a camera (Seeed XIAO ESP32-S3 Sens
 | Raw least-significant-bit bits (`b`) | proportion, runs and correlation "OK" | **Fail** on every record (runs z from −9 to −35) | all |
 | Bits from image comparison (`d`, V0 to V3) | same | **Fail** (deviations No. 2 and 3) | `-1506`, `-1515` |
 | Von Neumann within each image pair (V4, V5, V6) | same; the fastest OK variant is kept | Exploration: only **V5** OK (1 pixel in 8, 1 row in 2) | `-1520` |
-| Confirmation of V5 on fresh data | 64 blocks, raw bits OK | **OK**: 32,768 bits, 50.40% ones (z +1.46), runs z +1.17, correlation −0.006, byte χ² 255 (≈ 255 expected); ~460 raw bits/s, ~115 whitened bits/s | `releve-2026-11-29-1534` |
+| Confirmation of V5 on fresh data | 64 blocks, raw bits OK | **OK**: 32,768 bits, 50.40% ones (z +1.46), runs z +1.17, correlation −0.006, byte χ² 255 (≈ 255 expected); ~460 raw bits/s, ~14 whitened bits/s (corrected on 6 Dec 2026, see COR-001) | `releve-2026-11-29-1534` |
 | Whitened bits (SHA-256) and `esp_random` control | OK | OK everywhere | all |
 
 Tests: `code/analyse/releve-v0.4.py analyse <record>` (proportion of ones, runs test, lag-1 correlation, byte χ²).

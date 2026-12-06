@@ -26,4 +26,11 @@ Opened on 19 October 2026. To report an incident or an error: open an issue on t
 
 ## Corrections
 
-No correction published so far.
+### COR-001 — Whitened bit rate of the Eye, 29 November 2026
+
+- **Files:** `oeil/README.md` and `oeil/README.en.md` (published on 29 Nov 2026 around 15:10 UTC).
+- **Error:** the rate after whitening was given as "~115 whitened bits/s". This was wrong by a factor of 8.
+- **Correct value:** the sketch (`Oeil_Solo-v0.1.7.ino`) condenses each block of 8,192 raw bits into 256 bits with SHA-256, a ratio of 32. In `oeil/releves/releve-2026-11-29-1534.jsonl`, the median gap between two blocks (`ms` field) is 17.8 s: 458 raw bits per second, hence **about 14.3 whitened bits per second**.
+- **Method:** rate = number of blocks × bits per block ÷ time between the first and last block of one series. The published runs z (+1.17) uses the NIST SP 800-22 runs test formula; the exact Wald-Wolfowitz formula gives +1.16. The difference comes from the formula and changes nothing.
+- **Effect:** none on the records or the tests. Both READMEs are corrected on 6 Dec 2026 with a pointer here, and `oeil/SHA256SUMS` is updated for them.
+- **Found by:** Claude on 29 Nov 2026, while preparing the Eye's Wi-Fi upload; confirmed by an external audit note forwarded by Bran on 6 Dec 2026.
