@@ -12,7 +12,7 @@ Prototype d'un générateur de hasard physique : une caméra (Seeed XIAO ESP32-S
 | Bits bruts du bit faible (`b`) | proportion, séries et corrélation « OK » | **Échec** sur tous les relevés (séries z de −9 à −35) | tous |
 | Bits par comparaison d'images (`d`, V0 à V3) | idem | **Échec** (écarts n° 2 et 3) | `-1506`, `-1515` |
 | Von Neumann dans chaque paire d'images (V4, V5, V6) | idem ; la variante OK la plus rapide est retenue | Exploration : seule **V5** OK (pixel 1 sur 8, ligne 1 sur 2) | `-1520` |
-| Confirmation de V5 sur données neuves | 64 blocs, bits bruts OK | **OK** : 32 768 bits, 50,40 % de 1 (z +1,46), séries z +1,17, corrélation −0,006, χ² des octets 255 (≈ 255 attendu) ; ~460 bits bruts/s, ~115 bits blanchis/s | `releve-2026-11-29-1534` |
+| Confirmation de V5 sur données neuves | 64 blocs, bits bruts OK | **OK** : 32 768 bits, 50,40 % de 1 (z +1,46), séries z +1,17, corrélation −0,006, χ² des octets 255 (≈ 255 attendu) ; ~460 bits bruts/s, ~14 bits blanchis/s (corrigé le 6/12/2026, voir COR-001) | `releve-2026-11-29-1534` |
 | Bits blanchis (SHA-256) et témoin `esp_random` | OK | OK partout | tous |
 
 Tests : `code/analyse/releve-v0.4.py analyse <relevé>` (proportion de 1, test des séries, corrélation d'un bit au suivant, χ² des octets).
