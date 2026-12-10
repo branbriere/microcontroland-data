@@ -1,0 +1,6 @@
+OK    1 024 blocs complets : 1024 blocs, 8388608 bits
+OK    proportion de 1, |z| < 3 : 50.0386 %, z +2.24
+OK    séries, |z| < 3 : z +1.53
+OK    corrélations, décalages 1 à 16, |z| < 4 : -1.52 -3.26 -0.71 -0.07 -1.48 -3.12 -1.80 -0.43 -0.25 +0.77 +0.46 -0.19 -1.87 +1.21 +1.68 +0.67
+OK    chi² des octets entre 187 et 323 : 298
+RÉSULTAT : CONCLUANT

@@ -1,0 +1,3 @@
+{"enregistreur":"enregistre.ps1 (équivalent de releve.py 0.1)","debut":"2026-12-06T18:33:47.483258+01:00","t":"entete","commandes":["gain 20","controle","carte 300","p"]}
+{"t":"i","oeil":"0.3.1","capteur":13920,"format":"gris 160x120","poseBits":300,"gain":20,"led":"GPIO2 + 10 kOhm","blanchiment":"SHA-256, 8192 bits bruts -> 256"}
+{"t":"i","oeil":"0.3.1","capteur":13920,"format":"gris 160x120","poseBits":300,"gain":20,"led":"GPIO2 + 10 kOhm","blanchiment":"SHA-256, 8192 bits bruts -> 256"}

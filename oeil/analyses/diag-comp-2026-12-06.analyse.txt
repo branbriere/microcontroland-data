@@ -1,0 +1,12 @@
+﻿600 paires d'images, 720000 comparaisons, 65.2 % sautées
+  corrélation, voisins dans la ligne (8 px)           : +0.2750 (z +82.0, n 88944)
+  corrélation, voisins à 16 px                        : +0.2683 (z +79.2, n 87237)
+  corrélation, voisins à 32 px                        : +0.2569 (z +71.9, n 78392)
+  corrélation, ligne suivante (2 px plus bas)         : +0.2609 (z +82.3, n 99633)
+  corrélation, 60 px plus bas                         : +0.2704 (z +56.8, n 44088)
+  corrélation, même pixel, paire d'images suivante    : -0.0160 (z -5.2, n 104134)
+  part de 1 par paire d'images : écart-type 0.2281 (attendu au hasard 0.0246)
+  V5 (ordre de lecture, couples successifs)        : 45672 bits, 50.22 % de 1, corrélation de rang 1 z -0.88
+  A : couple (ligne r, ligne r+30), même colonne   : 16081 bits, 50.18 % de 1, corrélation de rang 1 z +11.15
+  B : comme A, colonnes paires puis impaires       : 16081 bits, 50.18 % de 1, corrélation de rang 1 z +7.43
+  C : comme A, une ligne sur deux (r pair)         : 8358 bits, 50.28 % de 1, corrélation de rang 1 z +8.52

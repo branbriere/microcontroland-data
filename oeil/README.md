@@ -1,10 +1,12 @@
-# Œil à détection quantique — niveau 1 (16-29 novembre 2026)
+# Œil à détection quantique — niveau 1 (16-29 novembre 2026) et suite jusqu'au 10 décembre 2026
 
 *Version de référence : [README.en.md](README.en.md) (anglais). Section à part du site des données, sans lien avec les données du pays.*
 
 Prototype d'un générateur de hasard physique : une caméra (Seeed XIAO ESP32-S3 Sense, capteur OV3660, image en niveaux de gris 160 × 120) éclairée par une LED à travers des diffuseurs, dans une boîte noire. Le nombre de photons reçus par chaque pixel fluctue : c'est le **bruit de grenaille**, dont la variance croît comme la moyenne. Le montage **mesure** ce bruit et en tire des bits ; il ne calcule rien de façon quantique. Carte autonome, reliée par USB à un PC, hors de la boîte des sept cartes du pays.
 
-## Résultat (premier contrôle, pas une certification)
+**En bref (10 décembre 2026).** Les bits bruts V5 confirmés le 29/11 **échouent** à grande échelle (8,4 Mbit, deux fois). La cause est trouvée : un décalage de lumière global entre les deux images de chaque paire. Après deux autres méthodes en échec (S4, S5), la méthode **S6** passe deux fois notre critère (8,4 Mbit chaque fois), puis la **batterie NIST SP 800-22 sur 100 Mbit de bits bruts (188 lignes sur 188)**. Sur ces mêmes 100 Mbit, notre propre test des corrélations trouve encore une **petite anticorrélation réelle entre bits proches (environ −0,001)**. La loterie de l'Œil utilise maintenant S6, à travers le blanchiment SHA-256. Premiers contrôles seulement, pas une certification.
+
+## Résultat du niveau 1 (29/11/2026 ; premier contrôle, pas une certification)
 
 | Question | Critère fixé d'avance | Résultat | Relevé |
 |---|---|---|---|
@@ -12,18 +14,55 @@ Prototype d'un générateur de hasard physique : une caméra (Seeed XIAO ESP32-S
 | Bits bruts du bit faible (`b`) | proportion, séries et corrélation « OK » | **Échec** sur tous les relevés (séries z de −9 à −35) | tous |
 | Bits par comparaison d'images (`d`, V0 à V3) | idem | **Échec** (écarts n° 2 et 3) | `-1506`, `-1515` |
 | Von Neumann dans chaque paire d'images (V4, V5, V6) | idem ; la variante OK la plus rapide est retenue | Exploration : seule **V5** OK (pixel 1 sur 8, ligne 1 sur 2) | `-1520` |
-| Confirmation de V5 sur données neuves | 64 blocs, bits bruts OK | **OK** : 32 768 bits, 50,40 % de 1 (z +1,46), séries z +1,17, corrélation −0,006, χ² des octets 255 (≈ 255 attendu) ; ~460 bits bruts/s, ~14 bits blanchis/s (corrigé le 6/12/2026, voir COR-001) | `releve-2026-11-29-1534` |
+| Confirmation de V5 sur données neuves | 64 blocs, bits bruts OK | **OK** : 32 768 bits, 50,40 % de 1 (z +1,46), séries z +1,17, corrélation −0,006, χ² des octets 255 (≈ 255 attendu) ; ~460 bits bruts/s, ~14 bits blanchis/s (corrigé le 6/12/2026, voir COR-001). **Pas confirmé à grande échelle : voir plus bas et COR-002.** | `releve-2026-11-29-1534` |
 | Bits blanchis (SHA-256) et témoin `esp_random` | OK | OK partout | tous |
 
 Tests : `code/analyse/releve-v0.4.py analyse <relevé>` (proportion de 1, test des séries, corrélation d'un bit au suivant, χ² des octets).
 
+## Suite, 29 novembre – 10 décembre 2026 : les tirages longs
+
+Critère des tirages longs (`protocole/critere-tirage-long-2026-11-30.md`, script `code/analyse/analyse_nuit.py`), appliqué à **tous** les bits bruts de 1 024 blocs de 8 192 bits (8 388 608 bits) : proportion de 1 |z| < 3 ; séries |z| < 3 ; corrélations aux décalages 1 à 16 chacune |z| < 4 ; χ² des octets entre 187 et 323. Chaque nouvelle méthode a été écrite **avant** sa mesure (écarts n° 5 à 8). Heures de Paris.
+
+| Tirage (relevé) | Méthode, firmware | Résultat | Chiffres principaux |
+|---|---|---|---|
+| 29-30/11, 22 h 12 → 3 h 51 (`nist-v5-2026-11-29-2212`) | V5, 0.2.0 | **Échec** | séries z +11,79, décalage 1 à −11,79 σ, χ² des octets 381 |
+| 5-6/12, 21 h 57 → 3 h 36 (`nist-v5-2026-12-05-2157`) | V5, 0.2.0 | **Échec** (même défaut) | décalage 1 à −11,77 σ, χ² des octets 372 |
+| 6/12, diagnostics (`diag-comp`, `diag-diff`) | 0.2.0-diag1 et diag2 (exploratoires) | Cause trouvée : décalage de lumière global entre les images A et B d'une paire (écart-type 0,18 niveau de gris), pas un lien entre pixels voisins (+0,01) | `analyses/diag-*` |
+| 6/12, 8 h 26 → 9 h 58 (`nist-s4-2026-12-06-0826`) | S4 (écart n° 5), 0.3.0 | **Échec** | décalage 1 corrigé (+2,53) mais décalages 2 à 8 jusqu'à +10,73 σ, χ² des octets 338 |
+| 6/12, 10 h 55 → 13 h 23 (`nist-s5-2026-12-06-1055`) | S5 (écart n° 6), 0.3.1 | **Échec**, pire | séries z −9,51, décalage 2 à +16,98 σ, χ² des octets 828 |
+| 6/12, 17 h 28 → 19 h 35 (`releve-2026-12-06-*`) | changements de montage, 0.3.1 | Chapeau à éclairage par la tranche v0.4.1 essayé puis abandonné (trop sombre) ; chapeau v0.3 remis, **LED remplacée**, diffuseur du milieu retiré ; critère du bruit de grenaille toujours atteint (R² 0,987) | `protocole/montage-2026-12-06.md` |
+| 6-7/12, 21 h 30 → 3 h 13 (`nist-s4-montage2-2026-12-06-2130`) | **en réalité V5** (voir plus bas), 0.3.1, nouveau montage | **Échec** (le défaut de V5) | décalage 1 à −11,08 σ, χ² des octets 381 |
+| 7/12, 20 h 22 → 21 h 56 (`nist-s6-2026-12-07-2022`) | **S6** (écart n° 7), 0.3.2 | **Concluant** | proportion z +2,24, séries z +1,53, pire décalage −3,26, χ² des octets 298 |
+| 8/12, 8 h 28 → 10 h 02 (`nist-s6-confirmation-2026-12-08-0828`) | S6, 0.3.2, données neuves | **Concluant** | proportion z −0,42, séries z +0,93, pire décalage +3,72, χ² des octets 289 |
+
+**Méthode S6** (commande `flux6`) : 1 ligne sur 2 et 1 pixel sur 8 (comme V5) ; 600 couples disjoints de pixels distants de 8 px par paire d'images ; pour le couple (i, j) : bit = (A_i − B_i) > (A_j − B_j), égalité sautée, pixels inutilisables (0 ou ≥ 250) sautés. Un décalage de lumière commun à toute l'image s'annule. Les couples sont parcourus dans l'ordre fixe (k × 347) mod 600, pour que deux bits successifs viennent d'endroits éloignés de l'image. Environ 5,47 s par bloc : **environ 1 500 bits bruts/s et environ 47 bits blanchis/s** (calcul : 8 192 / 5,47 et 256 / 5,47, d'après le tirage de 100 Mbit), environ 3,5 fois plus rapide que V5.
+
+**Erreur trouvée le 7/12 (déclarée) :** dans les firmwares 0.3.1 et 0.3.2, la commande `flux4` était cassée par erreur et retombait sur V5. Les relevés nommés `nist-s4-montage2-…` sont donc des tirages **V5** (pas de champ `src`, environ 110 paires d'images par bloc au lieu d'environ 29). Ils ne sont pas renommés ; `protocole/correctif-2026-12-07-flux4.md` fait foi. La méthode S4 n'a jamais été mesurée sur le montage du 6/12.
+
+### Batterie NIST SP 800-22 sur 100 Mbit de bits bruts S6 (8-10/12)
+
+- Tirage du 8/12 à 22 h 37 au 9/12 à 17 h 17 (`nist-s6-batterie-2026-12-08-2237.jsonl.gz`), firmware 0.4.1, 12 288 blocs S6 = 100 663 296 bits bruts ; contrôles de départ et de fin OK. Critère écrit **avant** le tirage (`protocole/critere-batterie-nist-2026-12-08.md`) : 100 séquences de 1 000 000 bits, α = 0,01, paramètres par défaut de sts 2.1.2.
+- **Résultat : 188 lignes réussies sur 188** (aucun échec d'uniformité ; proportion la plus basse 96/100, le minimum admis). Le générateur du PC (`os.urandom`) a donné 187/188 deux fois avec le même outil (`code/nist/rapport-temoin-urandom*.txt`).
+- **Outil :** le programme officiel (`assess.exe` de sts 2.1.2 du NIST) a été compilé, mais Windows (Smart App Control) refuse de le lancer sur le PC utilisé. On a donc utilisé une réécriture en Python qui suit le code C officiel (`code/nist/nist_sts_py.py`), vérifiée sur **16 valeurs publiées par le NIST** (exemples et annexe B sur les décimales binaires de e : 16/16, `code/nist/validation-2026-12-08.txt`). Ce n'est pas `assess.exe` lui-même. Elle lit les 148 gabarits de `templates/template9` dans l'archive du NIST (non redistribués ici).
+- **Réserve, test de fréquence par bloc :** il passe, mais son uniformité vaut 0,000216, juste au-dessus du seuil de 0,0001 ; ses p-valeurs sont trop souvent hautes (blocs de 128 bits un peu *trop* équilibrés).
+- **Notre propre test des tirages longs sur les mêmes 100 Mbit** (analyse non fixée d'avance ; `analyses/nist-s6-batterie-2026-12-08-2237.jsonl.analyse.txt` ; la ligne « 1 024 blocs » échoue seulement parce qu'il y en a 12 288) : proportion OK (z +0,33), séries OK (z −2,16), mais **décalages 2 à 6 à −10,41 ; −7,63 ; −7,38 ; −9,95 ; −6,25 σ**, décalages 14 à 16 positifs (jusqu'à +5,89), χ² des octets 456. C'est une **petite structure réelle : une anticorrélation d'environ −0,001 entre bits proches** (calcul : 10 / √100 000 000). Elle se voyait déjà à environ −3 σ aux décalages 2 et 6 dans les deux tirages S6 de 8,4 Mbit, ce qui concorde (× √12 ≈ 3,5). La batterie NIST, qui travaille par séquences de 1 Mbit, ne la voit qu'à travers la fréquence par bloc. Cause inconnue.
+- **Ce qu'on peut écrire :** les bits bruts S6 passent la batterie NIST SP 800-22 sur 100 Mbit, avec une faible anticorrélation entre bits proches (environ −0,001) mesurable sur 100 Mbit. **Pas** : « bits bruts sans défaut », « certifié » ni « hasard quantique démontré ».
+
+### Loterie (8/12)
+
+Le firmware 0.4.0 fait passer les commandes `controle` et `tirage` de V5 à S6 (les lignes portent `"src":"S6"`). La 0.4.0 plantait pendant `tirage` (débordement de pile) ; corrigé en **0.4.1** le soir même (`protocole/maj-0.4.0-loterie-S6.md`). Le tirage utilise le SHA-256 de blocs S6 neufs (8 192 bits bruts → 256 bits) ; une corrélation de la taille ci-dessus ne retire presque rien à l'entropie disponible. Tirage d'essai 6 sur 49 réussi (numéros sans aucune valeur).
+
 ## À déclarer
 
-- **Sept variantes** de tirage ont été essayées le 29/11 (V0 à V6) : seule la confirmation sur données neuves fait foi. Les 64 blocs de confirmation ont été tirés en deux séries de 32 qui se suivent (une série est coupée à 10 minutes par la carte), réglages identiques.
-- Les critères ont changé quatre fois ; chaque écart au protocole a été rédigé **avant** la mesure suivante (`protocole/`). La pente positive de l'écart n° 1 a été ajoutée après avoir vu des données exploratoires.
-- Premier contrôle seulement : pas encore de batterie NIST SP 800-22 ni dieharder (il faut plusieurs Mo, donc plusieurs heures de tirage).
+- **Sept variantes** de tirage ont été essayées le 29/11 (V0 à V6), puis **quatre autres méthodes** du 6 au 8/12 (S4, S5, S6, et S7 écrite en secours mais jamais mesurée) : huit écarts au protocole en tout, chacun écrit avant sa mesure. S6 vient d'une hypothèse tirée d'un relevé qui s'est révélé être du V5 (voir l'erreur du 7/12) : elle ne repose que sur ses propres mesures neuves.
+- La confirmation V5 du niveau 1 (32 768 bits) n'a pas tenu à 8,4 Mbit ; ce n'est publié que le 10/12 (COR-002).
+- Les deux tirages S6 de 8,4 Mbit et celui de 100 Mbit ont été faits sur le montage du 6/12 (LED neuve, 2 diffuseurs) : pas directement comparables aux tirages du 29/11 au 6/12.
+- La batterie NIST a été passée avec une réécriture Python validée, pas avec l'exécutable du NIST. Une vérification avec le programme officiel (sous Linux) reste possible.
 - Le capteur passe par un traitement d'image (ISP) qu'on ne coupe pas entièrement ; le bit faible contient aussi du bruit thermique et de lecture. On ne prétend pas à un hasard « quantique pur » : la courbe dit seulement que le bruit de grenaille domine dans la plage mesurée.
-- Le champ `led` de la commande `i` est un texte fixe du programme (« 10 kOhm ») : la résistance réellement montée est indiquée dans les écarts (470 Ω depuis le 27/11).
+- Deux relevés sont gardés sans conclusion : `…-1942-interrompu` (322 blocs, heure limite mal réglée) et `…-2128-abandonne` (7 blocs, arrêté à la main). Le premier tirage de 8,4 Mbit n'a pas de fichier d'analyse de la nuit même ; `analyses/nist-v5-2026-11-29-2212.jsonl.analyse.txt` a été produit le 10/12 avec le même script (mêmes chiffres que ceux annoncés le 30/11).
+- Le relevé de 100 Mbit est publié compressé en gzip (sans perte ; 26,2 Mo une fois décompressé) ; son fichier `.sha256` est celui du `.jsonl` décompressé, et `SHA256SUMS` donne celle du `.gz`.
+- Les firmwares 0.2.0 à 0.3.1 n'ont pas été gardés à part : leur code (`flux` V5, `controle`, `tirage`, `comp`, `diff`, S4, S5) est repris à l'identique dans la 0.3.3, sauf la ligne `flux4` cassée des 0.3.1-0.3.2. La 0.3.3 n'a jamais été téléversée sur la carte (pas de mesure S7) ; la 0.4.1 est bâtie sur elle. `code/analyse/sequence_08dec.ps1` est publié avec un chemin local remplacé (signalé dans le fichier).
+- Le champ `led` de la commande `i` est un texte fixe du programme (« 10 kOhm ») : la résistance réellement montée est de 470 Ω depuis le 27/11.
 - Les relevés du 21/11 ont été écrits avec un accent mal encodé dans l'en-tête (« Ã© ») : laissés tels quels.
 - `releve-v0.4.py` affiche `chi² octets nan` pour les blocs blanchis de 32 blocs : défaut d'affichage connu, non corrigé dans le code publié.
 - Le croquis v0.1.6 n'a pas été gardé à part : ses variantes V0-V3 sont reprises à l'identique dans la v0.1.7.
@@ -33,21 +72,23 @@ Tests : `code/analyse/releve-v0.4.py analyse <relevé>` (proportion de 1, test d
 
 | Dossier | Contenu |
 |---|---|
-| `releves/` | 22 relevés bruts `.jsonl` du 21 au 29/11/2026, **échecs compris**, jamais retouchés : une ligne JSON par message de la carte + une ligne d'en-tête (date, commandes). Le premier essai date du 21/11 (aucun relevé du 16 au 20/11). |
-| `protocole/` | protocole du 16/11 et écarts n° 1 à 4 (v0.1.3, v0.1.5, v0.1.6, v0.1.7). |
-| `code/oeil_solo/` | croquis Arduino v0.1 à v0.1.7 (sauf v0.1.6, voir plus haut). |
-| `code/analyse/` | `releve.py` v0.1 à v0.4 (enregistrement et tests) ; `enregistre.ps1`, enregistreur Windows de même format. |
-| `boitier/` | boîtier imprimable : macros FreeCAD v0.1 à v0.3, OpenSCAD v0.1, fichiers STL. Le montage retenu le 29/11 utilise le boîtier v0.3 (3 diffuseurs). |
+| `releves/` | relevés bruts `.jsonl`, **échecs compris**, jamais retouchés : 22 du 21 au 29/11/2026, puis 22 autres du 29/11 au 9/12 (tirages longs, diagnostics, montage du 6/12), avec les fichiers `.sha256` écrits à la fin de chaque tirage long. Une ligne JSON par message de la carte + une ligne d'en-tête. |
+| `analyses/` | sorties de `analyse_nuit.py` (critère des tirages longs) et des scripts de diagnostic. |
+| `protocole/` | protocole du 16/11, écarts n° 1 à 8, critère des tirages longs (30/11), changement de montage (6/12), correctif `flux4` (7/12), mise à jour de la loterie (8/12), critère NIST (8/12) et résultat (10/12). |
+| `code/oeil_solo/` | croquis Arduino v0.1 à v0.1.7 (sauf v0.1.6), 0.3.2, 0.3.3 et 0.4.1. |
+| `code/analyse/` | `releve.py` v0.1 à v0.4 ; `enregistre.ps1` (et sa version du 6/12) ; enregistreur des tirages longs `nuit_nist.ps1` et ses aides ; `analyse_nuit.py` ; scripts de diagnostic ; `nist_analyse.py` (premier essai avec le paquet nistrng, abandonné : ce paquet rejetait `os.urandom`). |
+| `code/nist/` | `nist_sts_py.py` (batterie NIST SP 800-22, réécriture Python de sts 2.1.2), `valide_sts_py.py` et sa sortie, `jsonl_vers_bin.py`, et les rapports de la batterie (Œil et témoins `os.urandom`). |
+| `boitier/` | boîtier imprimable : macros FreeCAD v0.1 à v0.3 et v0.4.1 (chapeau éclairé par la tranche, abandonné), OpenSCAD v0.1, fichiers STL. Le montage actuel utilise le boîtier v0.3 avec 2 diffuseurs. |
 | `SHA256SUMS` | empreintes de tous les fichiers du dossier. |
 
-Correspondance relevé → croquis : 21/11 et 22/11 21 h 49 → v0.1.1 ; 22/11 22 h 01 à 27/11 9 h 03 → v0.1.2 ; 27/11 9 h 12 à 29/11 14 h 46 → v0.1.3 ; 29/11 14 h 53 et 14 h 57 → v0.1.4 ; 15 h 06 → v0.1.5 ; 15 h 15 → v0.1.6 ; 15 h 20 et 15 h 34 → v0.1.7 (heure française ; le numéro est aussi dans chaque relevé, champ `oeil`).
+Correspondance relevé → croquis : 21/11 et 22/11 21 h 49 → v0.1.1 ; 22/11 22 h 01 à 27/11 9 h 03 → v0.1.2 ; 27/11 9 h 12 à 29/11 14 h 46 → v0.1.3 ; 29/11 14 h 53 et 14 h 57 → v0.1.4 ; 15 h 06 → v0.1.5 ; 15 h 15 → v0.1.6 ; 15 h 20 et 15 h 34 → v0.1.7 ; à partir du 29/11 à 22 h 12, le firmware nommé dans chaque relevé (champ `oeil`, ou ligne d'en-tête) (heure française).
 
 ## Qui a fait quoi
 
 | Rôle | Qui |
 |---|---|
-| Idée de l'Œil, matériel, montage, impression du boîtier, idée du boîtier v0.3, décisions à chaque écart | Bran Brière (ORCID 0009-0003-0439-8028) |
-| Protocole, écarts, croquis, scripts d'analyse, plans du boîtier, lancement des mesures sur le PC de Bran, analyse et rédaction | Claude (IA, Anthropic), simple crédit |
+| Idée de l'Œil, matériel, montage, impression du boîtier, idée du boîtier v0.3 et du chapeau éclairé par la tranche, décisions à chaque écart | Bran Brière (ORCID 0009-0003-0439-8028) |
+| Protocole, écarts, croquis, scripts d'analyse, outil NIST, plans du boîtier, lancement des mesures sur le PC de Bran, analyse et rédaction | Claude (IA, Anthropic), simple crédit |
 
 ## Licence
 

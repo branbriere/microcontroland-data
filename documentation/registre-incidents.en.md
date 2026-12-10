@@ -34,3 +34,11 @@ Opened on 19 October 2026. To report an incident or an error: open an issue on t
 - **Method:** rate = number of blocks × bits per block ÷ time between the first and last block of one series. The published runs z (+1.17) uses the NIST SP 800-22 runs test formula; the exact Wald-Wolfowitz formula gives +1.16. The difference comes from the formula and changes nothing.
 - **Effect:** none on the records or the tests. Both READMEs are corrected on 6 Dec 2026 with a pointer here, and `oeil/SHA256SUMS` is updated for them.
 - **Found by:** Claude on 29 Nov 2026, while preparing the Eye's Wi-Fi upload; confirmed by an external audit note forwarded by Bran on 6 Dec 2026.
+
+### COR-002 — The Eye's V5 raw bits: the confirmation does not hold at large scale, 30 November 2026
+
+- **Files:** `oeil/README.md` and `oeil/README.en.md` (published on 29 Nov 2026, corrected on 6 Dec 2026).
+- **Problem:** the READMEs presented variant V5 as confirmed on fresh data (32,768 bits), without saying that the next long draw (29-30 Nov, 8,388,608 bits, `oeil/releves/nist-v5-2026-11-29-2212.jsonl`) **failed**: runs z +11.79, lag-1 correlation at −11.79 σ, byte χ² 381. A second long draw (5-6 Dec) failed the same way. The 32,768-bit result was not wrong, but it was not enough.
+- **Correction:** both READMEs now tell the whole follow-up (cause found, methods S4 to S6, NIST battery on 100 Mbit and its reservation), and the long-draw records are published, failures included.
+- **Effect:** none on the records published on 29 Nov. The whitened bits (SHA-256) were not at issue.
+- **Found by:** Claude on the morning of 30 Nov 2026, when analysing the first long draw; published only on 10 Dec 2026, with the update of the Eye section.

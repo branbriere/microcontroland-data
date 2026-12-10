@@ -1,0 +1,4 @@
+{"enregistreur":"enregistre.ps1 (équivalent de releve.py 0.1)","debut":"2026-12-06T19:12:59.178077+01:00","t":"entete","commandes":["controle","controle"]}
+{"t":"i","oeil":"0.3.1","capteur":13920,"format":"gris 160x120","poseBits":300,"gain":20,"led":"GPIO2 + 10 kOhm","blanchiment":"SHA-256, 8192 bits bruts -> 256"}
+{"t":"k","ms":6323357,"gain":20,"pose":300,"poses":5,"moyenneMax":17.48,"pente":0.00364,"r2":0.908,"lumiere":true,"zUns":0.04,"zSeries":1.92,"corr":-0.0211,"bits":true,"ok":true}
+{"t":"k","ms":6343347,"gain":20,"pose":300,"poses":5,"moyenneMax":17.49,"pente":0.00426,"r2":0.940,"lumiere":true,"zUns":-0.02,"zSeries":-0.22,"corr":0.0023,"bits":true,"ok":true}

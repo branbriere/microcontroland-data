@@ -34,3 +34,11 @@ Ouvert le 19 octobre 2026. Pour signaler un incident ou une erreur : ouvrez une 
 - **Méthode :** débit = nombre de blocs × bits par bloc ÷ durée entre le premier et le dernier bloc d'une même série. Le z des séries publié (+1,17) suit la formule du test des séries du NIST SP 800-22 ; la formule exacte de Wald-Wolfowitz donne +1,16. L'écart vient de la formule et ne change rien.
 - **Effet :** aucun sur les relevés ni sur les tests. Les deux README sont corrigés le 6/12/2026, avec un renvoi ici, et `oeil/SHA256SUMS` est mis à jour pour eux.
 - **Trouvée par :** Claude le 29/11/2026, en préparant l'envoi Wi-Fi de l'Œil ; confirmée par une note d'audit externe transmise par Bran le 6/12/2026.
+
+### COR-002 — Bits bruts V5 de l'Œil : la confirmation ne tient pas à grande échelle, 30 novembre 2026
+
+- **Fichiers :** `oeil/README.md` et `oeil/README.en.md` (publiés le 29/11/2026, corrigés le 6/12/2026).
+- **Problème :** les README présentaient la variante V5 comme confirmée sur données neuves (32 768 bits), sans dire que le tirage long suivant (29-30/11, 8 388 608 bits, `oeil/releves/nist-v5-2026-11-29-2212.jsonl`) **échouait** : séries z +11,79, corrélation au décalage 1 à −11,79 σ, χ² des octets 381. Un second tirage long (5-6/12) a donné le même échec. Le résultat de 32 768 bits n'était pas faux, mais il ne suffisait pas.
+- **Correction :** les deux README racontent maintenant toute la suite (cause trouvée, méthodes S4 à S6, batterie NIST sur 100 Mbit et sa réserve), et les relevés des tirages longs sont publiés, échecs compris.
+- **Effet :** aucun sur les relevés publiés le 29/11. Les bits blanchis (SHA-256) n'étaient pas en cause.
+- **Trouvée par :** Claude le 30/11/2026 au matin, à l'analyse du premier tirage long ; publiée le 10/12/2026 seulement, avec la mise à jour de la section Œil.

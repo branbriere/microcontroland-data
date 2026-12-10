@@ -1,0 +1,30 @@
+﻿data.e : 1 000 000 premiers bits lus ; 1 = 500029
+OK   Fréquence, 100 bits (2.1.8)                          calculé 0.109599  publié 0.109599
+OK   Séries, 100 bits (2.3.8)                             calculé 0.500798  publié 0.500798
+OK   Plus longue série, 128 bits (2.4.8)                  calculé 0.180609  publié 0.180609
+OK   Entropie approchée m = 2, 100 bits (2.12.8)          calculé 0.235301  publié 0.235301
+OK   Rang, 100 000 bits de e (2.5.8)                      calculé 0.532069  publié 0.532069
+OK   Complexité linéaire M = 1000, e (2.10.8)             calculé 0.845406  publié 0.845406
+OK   Gabarit chevauchant m = 9, e (2.8.8)                 calculé 0.110434  publié 0.110434
+OK   Fréquence, e (annexe B)                              calculé 0.953749  publié 0.953749
+OK   Fréquence par bloc M = 100, e (annexe B, M = 100 dans la version 2001) calculé 0.619340  publié 0.619340
+OK   Sommes cumulées avant, e (annexe B)                  calculé 0.669886  publié 0.669887
+OK   Séries, e (annexe B)                                 calculé 0.561917  publié 0.561917
+OK   Plus longue série M = 10000, e (annexe B)            calculé 0.718945  publié 0.718945
+OK   Rang, e (annexe B)                                   calculé 0.306156  publié 0.306156
+OK   Gabarit non chevauchant 000000001, e (annexe B)      calculé 0.078790  publié 0.078790
+OK   Universel L = 7, Q = 1280, e (annexe B)              calculé 0.282568  publié 0.282568
+OK   Complexité linéaire M = 500, e (annexe B)            calculé 0.826335  publié 0.826335
+
+16/16 valeurs publiées retrouvées.
+
+Pour information (valeurs de la version 2001 dont la formule a changé depuis, ou paramètres différents) :
+  Sommes cumulées arrière e : 0.724265
+  FFT e : 0.847187   (2001 : 0.443864, ancienne formule)
+  Entropie approchée m = 5, e : 0.361688   (2001 : 0.361688)
+  Série m = 5, e : [0.22578270155911145, 0.05749920567875454]   (2001 : 0.225783)
+  Série m = 16, e : [0.766181646833394, 0.46292132409575854]
+  Excursions x = +1, e : 0.786868   (2001 : 0.778616)
+  Variante x = -1, e : 0.826009   (2001 : 0.826009)
+  Entropie approchée m = 10, e : 0.700073
+

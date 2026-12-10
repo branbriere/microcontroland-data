@@ -1,0 +1,5 @@
+﻿1500 paires d'images ; éclairage sur la grille : min 1, max 251, moyenne 21.6
+pente β (par niveau d'éclairage) : écart-type entre paires 0.00091, attendu par le seul bruit ≈ 0.00044
+corrélation entre β et le décalage moyen g : -0.297
+bits S4 dans le sens prédit, pente forte (|ΔI| ≥ 8) : 51.25 % sur 115995 (z +8.5)
+bits S4 dans le sens prédit, pente faible (|ΔI| < 8) : 49.76 % sur 254635 (z -2.4)
