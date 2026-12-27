@@ -1,6 +1,6 @@
 # Indice de vie artificielle : seuils, version 1
 
-*Statut : **BROUILLON, non figé.** Rédigé le 6 décembre 2026. Il devient contraignant le jour où l'auteur le fige (date et empreinte SHA-256 inscrites dans `calcul_indice.py` et dans le dépôt Zenodo). Aucune valeur de l'indice n'a été calculée avant ce jour. La version anglaise (`seuils-v1.en.md`) fait référence ; ce fichier en est une traduction fidèle.*
+*Statut : **FIGÉ le 27 décembre 2026.** Rédigé le 6 décembre 2026, validé par l'auteur le 6 décembre 2026, figé le 27 décembre 2026 (empreinte SHA-256 du fichier anglais inscrite dans `calcul_indice.py` et dans le dépôt Zenodo). Aucune valeur de l'indice n'avait été calculée avant ce jour ; le premier calcul est prévu le dimanche 3 janvier 2027. La version anglaise (`seuils-v1.en.md`) fait référence ; ce fichier en est une traduction fidèle.*
 
 Grille : `documentation/grille-criteres-v2.md` (version 2, 19 octobre 2026). Ce fichier n'ajoute que ce que la version 2 annonçait : le seuil chiffré de chaque test, écrit avant le premier calcul.
 

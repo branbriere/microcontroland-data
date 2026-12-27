@@ -1,6 +1,6 @@
 # Artificial-life index: thresholds, version 1
 
-*Status: **DRAFT, not frozen.** Written on 6 December 2026. It becomes binding on the day the author freezes it (date and SHA-256 recorded in `calcul_indice.py` and in the Zenodo deposit). No index value has been computed before that day. This English version is the reference; `seuils-v1.md` is a faithful French translation.*
+*Status: **FROZEN on 27 December 2026.** Written on 6 December 2026, approved by the author on 6 December 2026, frozen on 27 December 2026 (SHA-256 of this file recorded in `calcul_indice.py` and in the Zenodo deposit). No index value had been computed before that day; the first computation is due on Sunday 3 January 2027. This English version is the reference; `seuils-v1.md` is a faithful French translation.*
 
 Grid: `documentation/grille-criteres-v2.md` (version 2, 19 October 2026). This file only adds what version 2 announced: the numerical threshold of each test, written down before the first computation.
 

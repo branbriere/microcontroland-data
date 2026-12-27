@@ -21,12 +21,12 @@ Licence: MIT. Script written by Claude (Anthropic) at the author's request.
 """
 import argparse, datetime as dt, hashlib, json, math, os, random, sys, tempfile
 
-VERSION_SCRIPT = "1.0.0"
+VERSION_SCRIPT = "1.0.1"
 VERSION_GRILLE = "v2 (2026-10-19)"
 VERSION_SEUILS = "v1"
 SEUILS_FICHIER = "indice/seuils-v1.en.md"
-SEUILS_SHA256 = None            # filled in on the day the thresholds are frozen
-SEUILS_FIGES_LE = None          # "AAAA-MM-JJ", same day
+SEUILS_SHA256 = "777680113364acaf20f947040ef8fe89559df56b8600a5ef36fd0335f7519e8c"  # frozen 2026-12-27
+SEUILS_FIGES_LE = "2026-12-27"
 # Study 02 (pre-registration 10.5281/zenodo.23418066): data from 2027-01-09 on are its
 # test period. The index may read them only once the study-02 hypotheses are frozen.
 ETUDE02_DEBUT_TEST = dt.date(2027, 1, 9)
