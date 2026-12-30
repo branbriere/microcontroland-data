@@ -1,8 +1,12 @@
-# Weekly artificial-life index (thresholds v1). Add this file only on the day the thresholds are frozen.
+# Weekly artificial-life index (thresholds v1, frozen 2026-12-27).
+# 1.1 (2026-12-29): the calculation date is the most recent Sunday (UTC), so a late
+# start after midnight still computes Sunday; a Monday-morning backup run does nothing
+# if Sunday's file already exists; nothing runs before the first planned date (2027-01-03).
 name: indice
 on:
   schedule:
     - cron: "30 21 * * 0"   # Sunday 21:30 UTC, after the evening raw file
+    - cron: "0 6 * * 1"     # backup: Monday 06:00 UTC, in case Sunday's run did not start
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,12 +19,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Choose the Sunday
+        id: dimanche
+        run: |
+          JOUR=$(date -u +%u)                      # 1 = Monday ... 7 = Sunday
+          if [ "$JOUR" = "7" ]; then RECUL=0; else RECUL=$JOUR; fi
+          D=$(date -u -d "-$RECUL days" +%F)
+          echo "Sunday chosen: $D"
+          if [[ "$D" < "2027-01-03" ]]; then
+            echo "Before the first planned computation (2027-01-03): nothing to do."; D=""
+          elif [ -e "indice/$D.json" ]; then
+            echo "indice/$D.json already exists: nothing to do."; D=""
+          fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"
       - name: Compute
-        run: python3 -I indice/calcul_indice.py --depot . --date "$(date -u +%F)"
+        if: steps.dimanche.outputs.date != ''
+        run: python3 -I indice/calcul_indice.py --depot . --date "${{ steps.dimanche.outputs.date }}"
       - name: Commit
+        if: steps.dimanche.outputs.date != ''
         run: |
           git config user.name "indice-bot"
           git config user.email "actions@users.noreply.github.com"
           git add indice/*.json
-          git diff --cached --quiet || git commit -m "Indice $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Indice ${{ steps.dimanche.outputs.date }}"
           git push
