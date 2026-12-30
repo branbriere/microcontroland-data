@@ -2,7 +2,7 @@
 
 *[Français](README.md)*
 
-This folder presents two projects by Bran Brière that **are not part of the Microcontrôland simulation**: they use no data from the country and change nothing on its seven boards.
+This folder presents three projects by Bran Brière that **are not part of the Microcontrôland simulation**: they use no data from the country and change nothing on its seven boards.
 
 ## Shannon: an AI under pressure
 
@@ -47,5 +47,43 @@ Its cognitive research tools:
 - spontaneous questions to a consenting human.
 
 Preprints: [10.5281/zenodo.25238188](https://doi.org/10.5281/zenodo.25238188) (15 December 2026) · [10.5281/zenodo.25326666](https://doi.org/10.5281/zenodo.25326666) (17 December 2026).
+
+## The Doll House: a live horror game
+
+> A light passes under the door. Do you wait?
+
+**The Doll House is a horror game in the making.** A house filmed live by ESP32 cameras and run by a procedural conceptual AI. From their browser, players explore the rooms, listen, and solve a puzzle to get out alive. A door moves, a light flickers, the heartbeat speeds up. The cause of the danger stays off screen.
+
+![The house's corridor, working 3D model](the-doll-house-couloir.jpg)
+
+*The corridor: a working 3D model, used to tune rendering, contrast, colours and lighting.*
+
+### Main study: can the house learn to anticipate our choices?
+
+A local AI, based on procedural conceptual intelligence, starts from a simple hypothesis: if players wait for the light to come back before opening, they will wait again. If that reflex changes, it must revise its prediction.
+
+First test, in the corridor. Each time the glow appears, two models predict in parallel whether the player will "open" or "wait". One applies a fixed rule, the other learns from previous choices. Both see the same scenes without changing them. Their rate of correct predictions is compared for each game.
+
+### Thirteen possible studies
+
+1. **Predicting choices:** before each "open or wait" decision, compare the success rate of the conceptual AI with that of a fixed rule and of simply repeating the last choice.
+2. **Change of strategy:** players switch tactics at a moment the AI does not know; count the trials it needs to get back to its initial level of prediction.
+3. **Revising a hypothesis:** a single unusual choice, then a lasting change; does the AI drop its rule as often in both cases?
+4. **Transfer between rooms:** in the bedroom, compare the first predictions of two identical AIs, one that learned in the corridor and one starting with no experience.
+5. **Personalisation:** is the reported suspense stronger with a sequence adapted to one's own choices than with the same sequence designed for another player?
+6. **Habituation:** the glow comes back with no danger, then again after a pause; how does the delay before opening change?
+7. **Role of sound:** the same scene in silence, with breathing, or with simulated heartbeats; what tension is reported after each version?
+8. **Effect of silence:** the same creak, preceded by one of two randomly drawn lengths of silence; how many players choose to hide?
+9. **Visual memory:** a chair moved or left in place during a camera switch; correct detections and false alarms.
+10. **Colour or black and white:** the same shot in colour or in greyscale; is the scene perceived differently?
+11. **Social presence:** the same door movement in solo and in team mode; how often do players attribute it to the house?
+12. **Mutual adaptation:** rounds where the AI adapts its reactions, alternating with fixed-script rounds; do players change strategy more often?
+13. **Staging:** with identical effects, is the suspense felt stronger when the AI chooses the moment of the power cut, or when it is set in advance?
+
+### Voluntary participation and anonymity
+
+A local pilot with informed adults, free to play outside the study and to stop at any time. Choices stay in memory only for the length of the game. Only group results are kept, with no names, accounts, voices or video of the players. Before any online trial, network logs and the risk of re-identification will be checked. One limit, stated openly: a click alone does not measure fear.
+
+**Status:** project. Opening planned on 31 October 2027. The studies are proposed protocols; no results are published.
 
 Bran Brière
