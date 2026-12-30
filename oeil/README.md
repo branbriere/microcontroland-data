@@ -1,10 +1,10 @@
-# Œil à détection quantique — niveau 1 (16-29 novembre 2026) et suite jusqu'au 10 décembre 2026
+# Œil à détection quantique — niveau 1 (16-29 novembre 2026) et suite jusqu'au 13 décembre 2026
 
 *Version de référence : [README.en.md](README.en.md) (anglais). Section à part du site des données, sans lien avec les données du pays.*
 
 Prototype d'un générateur de hasard physique : une caméra (Seeed XIAO ESP32-S3 Sense, capteur OV3660, image en niveaux de gris 160 × 120) éclairée par une LED à travers des diffuseurs, dans une boîte noire. Le nombre de photons reçus par chaque pixel fluctue : c'est le **bruit de grenaille**, dont la variance croît comme la moyenne. Le montage **mesure** ce bruit et en tire des bits ; il ne calcule rien de façon quantique. Carte autonome, reliée par USB à un PC, hors de la boîte des sept cartes du pays.
 
-**En bref (10 décembre 2026).** Les bits bruts V5 confirmés le 29/11 **échouent** à grande échelle (8,4 Mbit, deux fois). La cause est trouvée : un décalage de lumière global entre les deux images de chaque paire. Après deux autres méthodes en échec (S4, S5), la méthode **S6** passe deux fois notre critère (8,4 Mbit chaque fois), puis la **batterie NIST SP 800-22 sur 100 Mbit de bits bruts (188 lignes sur 188)**. Sur ces mêmes 100 Mbit, notre propre test des corrélations trouve encore une **petite anticorrélation réelle entre bits proches (environ −0,001)**. La loterie de l'Œil utilise maintenant S6, à travers le blanchiment SHA-256. Premiers contrôles seulement, pas une certification.
+**En bref (10 décembre 2026).** Les bits bruts V5 confirmés le 29/11 **échouent** à grande échelle (8,4 Mbit, deux fois). La cause est trouvée : un décalage de lumière global entre les deux images de chaque paire. Après deux autres méthodes en échec (S4, S5), la méthode **S6** passe deux fois notre critère (8,4 Mbit chaque fois), puis la **batterie NIST SP 800-22 sur 100 Mbit de bits bruts (188 lignes sur 188)**. Sur ces mêmes 100 Mbit, notre propre test des corrélations trouve encore une **petite anticorrélation réelle entre bits proches (environ −0,001)**. La loterie de l'Œil utilise maintenant S6, à travers le blanchiment SHA-256. **13/12 :** deux autres tirages de contrôle S6 de 8,4 Mbit (Œil désormais en ligne, radio allumée puis éteinte) **échouent** de peu à notre critère, très probablement à cause de cette même anticorrélation, pas du Wi-Fi. Premiers contrôles seulement, pas une certification.
 
 ## Résultat du niveau 1 (29/11/2026 ; premier contrôle, pas une certification)
 
@@ -52,6 +52,20 @@ Critère des tirages longs (`protocole/critere-tirage-long-2026-11-30.md`, scrip
 
 Le firmware 0.4.0 fait passer les commandes `controle` et `tirage` de V5 à S6 (les lignes portent `"src":"S6"`). La 0.4.0 plantait pendant `tirage` (débordement de pile) ; corrigé en **0.4.1** le soir même (`protocole/maj-0.4.0-loterie-S6.md`). Le tirage utilise le SHA-256 de blocs S6 neufs (8 192 bits bruts → 256 bits) ; une corrélation de la taille ci-dessus ne retire presque rien à l'entropie disponible. Tirage d'essai 6 sur 49 réussi (numéros sans aucune valeur).
 
+### Deux tirages de contrôle avec l'Œil en ligne : pas concluants (13/12)
+
+Le 13/12, l'Œil a été relié au Wi-Fi pour alimenter la page satirique « générateur quantique » du site du journal : toutes les 5 minutes, il pousse un bloc de 256 bits blanchis (SHA-256 d'un bloc S6 neuf) vers un serveur web ; rien ne se connecte jamais à l'Œil. Avant d'en écrire quoi que ce soit ici, deux tirages de contrôle ont été faits, chacun avec son critère écrit **avant** la mesure (`protocole/critere-controle-wifi-2026-12-13.md` et `…-wifi-2-2026-12-13.md`) : le critère du 30/11, inchangé, sur 1 024 blocs S6 (8 388 608 bits bruts), Œil relié au PC par USB, montage du 6/12 inchangé.
+
+| Tirage (relevé) | Firmware, radio | Résultat | Chiffres principaux |
+|---|---|---|---|
+| 13/12, 14 h 10 → 15 h 49 (`nist-s6-wifi-2026-12-13-1409`) | 0.5.0, Wi-Fi allumé en permanence | **Échec** | séries z **+3,74** ; décalage 1 à −3,74 σ (limite 4), décalages 4 à 7 de −1,7 à −2,7 ; proportion z +1,25 ; χ² des octets 273 |
+| 13/12, 17 h 01 → 18 h 40 (`nist-s6-wifi2-2026-12-13-1701`) | 0.5.1, radio éteinte pendant toute mesure (allumée quelques secondes seulement pour l'envoi, après le bloc) | **Échec** | décalage 6 à **−4,30 σ**, décalages 1 à 8 tous négatifs (−1,3 à −4,3) ; séries z +2,91 ; proportion z +0,69 ; χ² des octets 276 |
+
+- **Cause probable :** pas le Wi-Fi, puisque le second tirage échoue radio éteinte. Ce sont les mêmes corrélations négatives entre bits proches que sur les 100 Mbit (environ −0,001, voir plus haut). Sur 8,4 Mbit, cet effet donne environ −3 σ par décalage (calcul : 0,001 × √8 388 608 ≈ 2,9), juste au bord du critère : les tirages du 7 et du 8/12 sont passés de justesse, ces deux-là échouent de justesse. C'est une déduction tirée des chiffres, pas une démonstration ; la cause de l'anticorrélation elle-même reste inconnue.
+- **Ce que cela ne remet pas en cause :** les relevés et résultats déjà publiés (rien n'est retouché) ; les bits blanchis de la loterie et de la page (SHA-256 de 8 192 bits bruts en 256 : une corrélation de cette taille ne retire presque rien à l'entropie disponible) ; le critère du bruit de grenaille (contrôles de départ et de fin réussis dans les deux tirages).
+- **Ce que cela change :** les bits bruts S6 ne passent **pas** de façon sûre le critère du 30/11 sur 8,4 Mbit. On ne doit écrire ni « S6 conforme avec le Wi-Fi », ni que les bits bruts S6 sont sans défaut.
+- Pendant les tirages, l'Œil a continué ses envois (16 et 15 blocs, tous reçus) : ces lignes (`"t":"w"`) sont dans les relevés ; leurs blocs ne font pas partie des bits bruts analysés.
+
 ## À déclarer
 
 - **Sept variantes** de tirage ont été essayées le 29/11 (V0 à V6), puis **quatre autres méthodes** du 6 au 8/12 (S4, S5, S6, et S7 écrite en secours mais jamais mesurée) : huit écarts au protocole en tout, chacun écrit avant sa mesure. S6 vient d'une hypothèse tirée d'un relevé qui s'est révélé être du V5 (voir l'erreur du 7/12) : elle ne repose que sur ses propres mesures neuves.
@@ -67,14 +81,15 @@ Le firmware 0.4.0 fait passer les commandes `controle` et `tirage` de V5 à S6 (
 - `releve-v0.4.py` affiche `chi² octets nan` pour les blocs blanchis de 32 blocs : défaut d'affichage connu, non corrigé dans le code publié.
 - Le croquis v0.1.6 n'a pas été gardé à part : ses variantes V0-V3 sont reprises à l'identique dans la v0.1.7.
 - Le protocole du 16/11 est publié avec une demi-phrase retirée (renvoi à un projet non public), signalée dans le texte.
+- Le code des firmwares 0.5.0 et 0.5.1 (ceux des deux tirages du 13/12) n'est pas publié pour l'instant. Leurs fonctions de mesure (`flux6`, `controle`, bloc S6) sont celles de la 0.4.1, publiée ici, à l'identique ; elles n'ajoutent que l'envoi des blocs blanchis par Wi-Fi.
 
 ## Contenu
 
 | Dossier | Contenu |
 |---|---|
-| `releves/` | relevés bruts `.jsonl`, **échecs compris**, jamais retouchés : 22 du 21 au 29/11/2026, puis 22 autres du 29/11 au 9/12 (tirages longs, diagnostics, montage du 6/12), avec les fichiers `.sha256` écrits à la fin de chaque tirage long. Une ligne JSON par message de la carte + une ligne d'en-tête. |
+| `releves/` | relevés bruts `.jsonl`, **échecs compris**, jamais retouchés : 22 du 21 au 29/11/2026, puis 22 autres du 29/11 au 9/12 (tirages longs, diagnostics, montage du 6/12) et les 2 tirages de contrôle du 13/12, avec les fichiers `.sha256` écrits à la fin de chaque tirage long. Une ligne JSON par message de la carte + une ligne d'en-tête. |
 | `analyses/` | sorties de `analyse_nuit.py` (critère des tirages longs) et des scripts de diagnostic. |
-| `protocole/` | protocole du 16/11, écarts n° 1 à 8, critère des tirages longs (30/11), changement de montage (6/12), correctif `flux4` (7/12), mise à jour de la loterie (8/12), critère NIST (8/12) et résultat (10/12). |
+| `protocole/` | protocole du 16/11, écarts n° 1 à 8, critère des tirages longs (30/11), changement de montage (6/12), correctif `flux4` (7/12), mise à jour de la loterie (8/12), critère NIST (8/12) et résultat (10/12), critères des deux tirages de contrôle (13/12). |
 | `code/oeil_solo/` | croquis Arduino v0.1 à v0.1.7 (sauf v0.1.6), 0.3.2, 0.3.3 et 0.4.1. |
 | `code/analyse/` | `releve.py` v0.1 à v0.4 ; `enregistre.ps1` (et sa version du 6/12) ; enregistreur des tirages longs `nuit_nist.ps1` et ses aides ; `analyse_nuit.py` ; scripts de diagnostic ; `nist_analyse.py` (premier essai avec le paquet nistrng, abandonné : ce paquet rejetait `os.urandom`). |
 | `code/nist/` | `nist_sts_py.py` (batterie NIST SP 800-22, réécriture Python de sts 2.1.2), `valide_sts_py.py` et sa sortie, `jsonl_vers_bin.py`, et les rapports de la batterie (Œil et témoins `os.urandom`). |

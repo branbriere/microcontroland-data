@@ -1,10 +1,10 @@
-# Quantum-Detection Eye — level 1 (16-29 November 2026) and follow-up to 10 December 2026
+# Quantum-Detection Eye — level 1 (16-29 November 2026) and follow-up to 13 December 2026
 
 *Reference version (French translation: [README.md](README.md)). A separate section of the data site, unrelated to the country's data.*
 
 Prototype of a physical random-number source: a camera (Seeed XIAO ESP32-S3 Sense, OV3660 sensor, 160 × 120 greyscale) lit by an LED through diffusers inside a black box. The number of photons each pixel receives fluctuates: this is **shot noise**, whose variance grows like the mean. The device **measures** this noise and extracts bits from it; it computes nothing in a quantum way. Stand-alone board, connected by USB to a PC, outside the box of the country's seven boards.
 
-**Short version (10 Dec 2026).** The V5 raw bits confirmed on 29 Nov **fail** at large scale (8.4 Mbit, twice). The cause was found: a global light offset between the two images of each pair. After two more failed methods (S4, S5), method **S6** passed our criterion twice (8.4 Mbit each) and then the **NIST SP 800-22 battery on 100 Mbit of raw bits (188 lines out of 188)**. On those same 100 Mbit, our own correlation test still finds a **small real anticorrelation between nearby bits (about −0.001)**. The Eye's lottery now uses S6, through SHA-256 whitening. First checks only, not a certification.
+**Short version (10 Dec 2026).** The V5 raw bits confirmed on 29 Nov **fail** at large scale (8.4 Mbit, twice). The cause was found: a global light offset between the two images of each pair. After two more failed methods (S4, S5), method **S6** passed our criterion twice (8.4 Mbit each) and then the **NIST SP 800-22 battery on 100 Mbit of raw bits (188 lines out of 188)**. On those same 100 Mbit, our own correlation test still finds a **small real anticorrelation between nearby bits (about −0.001)**. The Eye's lottery now uses S6, through SHA-256 whitening. **13 Dec:** two more 8.4 Mbit S6 control draws (Eye now online, radio on then off) **fail** our criterion narrowly, most probably because of that same anticorrelation, not the Wi-Fi. First checks only, not a certification.
 
 ## Level 1 result (29 Nov 2026; first check, not a certification)
 
@@ -52,6 +52,20 @@ Long-draw criterion (`protocole/critere-tirage-long-2026-11-30.md`, script `code
 
 Firmware 0.4.0 moves the `controle` and `tirage` commands from V5 to S6 (the output lines carry `"src":"S6"`). 0.4.0 crashed during `tirage` (stack overflow); fixed in **0.4.1** the same evening (`protocole/maj-0.4.0-loterie-S6.md`). The draw uses SHA-256 of fresh S6 blocks (8,192 raw bits → 256 bits); a correlation of the size above removes almost nothing from the available entropy. Test draw 6 from 49 successful (numbers without any value).
 
+### Two control draws with the Eye online: not conclusive (13 Dec)
+
+On 13 Dec the Eye was connected to Wi-Fi to feed the satirical "quantum generator" page of the newspaper site: every 5 minutes it pushes one block of 256 whitened bits (SHA-256 of a fresh S6 block) to a web server; nothing ever connects to the Eye. Before writing anything about it here, two control draws were run, each with its criterion written **before** the measurement (`protocole/critere-controle-wifi-2026-12-13.md` and `…-wifi-2-2026-12-13.md`): the 30 Nov criterion, unchanged, on 1,024 S6 blocks (8,388,608 raw bits), Eye on the PC by USB, 6 Dec set-up unchanged.
+
+| Draw (record) | Firmware, radio | Result | Main figures |
+|---|---|---|---|
+| 13 Dec, 14:10 → 15:49 (`nist-s6-wifi-2026-12-13-1409`) | 0.5.0, Wi-Fi on the whole time | **Fail** | runs z **+3.74**; lag 1 −3.74 σ (limit 4), lags 4 to 7 −1.7 to −2.7; proportion z +1.25; byte χ² 273 |
+| 13 Dec, 17:01 → 18:40 (`nist-s6-wifi2-2026-12-13-1701`) | 0.5.1, radio off during every measurement (on for a few seconds only to send, after the block) | **Fail** | lag 6 **−4.30 σ**, lags 1 to 8 all negative (−1.3 to −4.3); runs z +2.91; proportion z +0.69; byte χ² 276 |
+
+- **Probable cause:** not the Wi-Fi, since the second draw fails with the radio off. These are the same negative correlations between nearby bits as on the 100 Mbit draw (about −0.001, see above). On 8.4 Mbit this effect gives about −3 σ per lag (calculation: 0.001 × √8,388,608 ≈ 2.9), right at the edge of the criterion: the 7 and 8 Dec draws passed narrowly, these two fail narrowly. This is an inference from the figures, not a demonstration; the cause of the anticorrelation itself is still unknown.
+- **What it does not call into question:** the published records and results (nothing is edited); the whitened bits used by the lottery and shown on the page (SHA-256 of 8,192 raw bits into 256: a correlation of this size removes almost nothing from the available entropy); the shot-noise criterion (start and end checks passed in both draws).
+- **What it does change:** the S6 raw bits do **not** pass the 30 Nov criterion reliably on 8.4 Mbit. It must not be written that "S6 passes with Wi-Fi", nor that the S6 raw bits are flawless.
+- During the draws the Eye kept sending (16 and 15 blocks, all received): those lines (`"t":"w"`) are in the records; their blocks are not part of the analysed raw bits.
+
 ## Declared limitations
 
 - **Seven** extraction variants were tried on 29 Nov (V0 to V6), then **four more methods** from 6 to 8 Dec (S4, S5, S6, and S7 written as a fallback but never measured): eight protocol deviations in all, each written before its measurement. S6 came from a hypothesis drawn from a record later found to be V5 (see the 7 Dec error): it stands only on its own fresh measurements.
@@ -67,15 +81,16 @@ Firmware 0.4.0 moves the `controle` and `tirage` commands from V5 to S6 (the out
 - `releve-v0.4.py` prints `chi² octets nan` for 32-block whitened series: known display defect, not fixed in the published code.
 - Sketch v0.1.6 was not kept separately: its V0-V3 variants are included unchanged in v0.1.7.
 - The 16 Nov protocol is published with half a sentence removed (a reference to a non-public project), marked in the text.
+- The source of firmwares 0.5.0 and 0.5.1 (used for the two 13 Dec draws) is not published for now. Their measurement functions (`flux6`, `controle`, S6 block) are those of 0.4.1, published here, unchanged; they only add the sending of whitened blocks over Wi-Fi.
 - The protocol texts, analyses and the NIST tool's comments are in French.
 
 ## Contents
 
 | Folder | Contents |
 |---|---|
-| `releves/` | raw `.jsonl` records, **failures included**, never edited: 22 from 21 to 29 Nov 2026, then 22 more from 29 Nov to 9 Dec (long draws, diagnostics, set-up of 6 Dec), with the `.sha256` files written at the end of each long draw. One JSON line per board message plus a header line. |
+| `releves/` | raw `.jsonl` records, **failures included**, never edited: 22 from 21 to 29 Nov 2026, then 22 more from 29 Nov to 9 Dec (long draws, diagnostics, set-up of 6 Dec) and 2 control draws of 13 Dec, with the `.sha256` files written at the end of each long draw. One JSON line per board message plus a header line. |
 | `analyses/` | output of `analyse_nuit.py` (long-draw criterion) and of the diagnostic scripts. |
-| `protocole/` | 16 Nov protocol, deviations No. 1 to 8, long-draw criterion (30 Nov), set-up change (6 Dec), `flux4` correction (7 Dec), lottery update (8 Dec), NIST criterion (8 Dec) and result (10 Dec). |
+| `protocole/` | 16 Nov protocol, deviations No. 1 to 8, long-draw criterion (30 Nov), set-up change (6 Dec), `flux4` correction (7 Dec), lottery update (8 Dec), NIST criterion (8 Dec) and result (10 Dec), criteria of the two control draws (13 Dec). |
 | `code/oeil_solo/` | Arduino sketches v0.1 to v0.1.7 (except v0.1.6), 0.3.2, 0.3.3 and 0.4.1. |
 | `code/analyse/` | `releve.py` v0.1 to v0.4; `enregistre.ps1` (and its 6 Dec version); long-draw recorder `nuit_nist.ps1` and its helpers; `analyse_nuit.py`; diagnostic scripts; `nist_analyse.py` (first attempt with the nistrng package, abandoned: that package rejected `os.urandom`). |
 | `code/nist/` | `nist_sts_py.py` (NIST SP 800-22 battery, Python rewrite of sts 2.1.2), `valide_sts_py.py` and its output, `jsonl_vers_bin.py`, and the battery reports (Eye and `os.urandom` controls). |
